@@ -1,0 +1,88 @@
+<!doctype html>
+<!-- Source of docs/hero.png. Render: node scripts/make-hero.js (headless Chrome or Edge). The terminal text is real toolplug output (see the README quick start). -->
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1280px; height: 640px; }
+  body {
+    background: #0d1117;
+    color: #e6edf3;
+    font-family: "Segoe UI", -apple-system, "Helvetica Neue", Arial, sans-serif;
+    padding: 0 56px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  header { display: flex; align-items: baseline; gap: 18px; margin-bottom: 26px; }
+  h1 { font-size: 46px; font-weight: 700; letter-spacing: -0.5px; }
+  .tag { font-size: 24px; color: #9da7b3; }
+  .row { display: flex; gap: 22px; align-items: stretch; }
+  .panel {
+    background: #161b22;
+    border: 1px solid #30363d;
+    border-radius: 12px;
+    padding: 0;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .code { flex: 0 0 470px; }
+  .term { flex: 1; }
+  .bar { font-size: 14px; color: #7d8590; padding: 9px 18px; border-bottom: 1px solid #30363d; font-family: "Cascadia Mono", Consolas, Menlo, monospace; }
+  pre {
+    font-family: "Cascadia Mono", Consolas, "SFMono-Regular", Menlo, monospace;
+    font-size: 15.5px;
+    line-height: 1.6;
+    padding: 16px 18px;
+    white-space: pre;
+  }
+  .c { color: #7d8590; }
+  .k { color: #ff7b72; }
+  .f { color: #d2a8ff; }
+  .s { color: #a5d6ff; }
+  .t { color: #ffa657; }
+  .cmd { color: #7ee787; }
+  .dim { color: #7d8590; }
+  .ok { color: #7ee787; }
+  .apps { margin-top: 24px; display: flex; flex-wrap: wrap; gap: 10px; }
+  .app { font-size: 17px; padding: 6px 14px; border: 1px solid #30363d; border-radius: 999px; color: #c9d1d9; background: #161b22; }
+  .app.web { border-color: #1f6feb; color: #a5d6ff; }
+</style>
+</head>
+<body>
+  <header>
+    <h1>toolplug</h1>
+    <span class="tag">Write a function. Use it in every AI app.</span>
+  </header>
+  <div class="row">
+    <div class="panel code">
+      <div class="bar">tools.js</div>
+<pre><span class="c">/**
+ * How many days until a date.
+ * @param {string} date  A date like 2027-01-01
+ */</span>
+<span class="k">export function</span> <span class="f">daysUntil</span>(date) {
+  <span class="k">const</span> ms = <span class="k">new</span> <span class="t">Date</span>(date + <span class="s">'T00:00:00'</span>)
+           - <span class="k">new</span> <span class="t">Date</span>().setHours(0, 0, 0, 0);
+  <span class="k">return</span> Math.round(ms / 86_400_000);
+}</pre>
+    </div>
+    <div class="panel term">
+      <div class="bar">terminal</div>
+<pre><span class="cmd">$ npx toolplug tools.js</span>
+  <span class="ok">✓</span> Read tools.js        <span class="dim">1 tool: daysUntil</span>
+  <span class="ok">✓</span> Started it           <span class="dim">answered with 1 tool in 0.5s</span>
+  <span class="ok">✓</span> Claude Desktop       <span class="dim">connected · quit and reopen Claude Desktop</span>
+  <span class="ok">✓</span> Claude Code          <span class="dim">connected · start a new session</span>
+  <span class="ok">✓</span> Codex                <span class="dim">connected · start a new session</span>
+  <span class="ok">✓</span> Cursor               <span class="dim">connected</span>
+  <span class="ok">✓</span> VS Code              <span class="dim">connected</span></pre>
+    </div>
+  </div>
+  <div class="apps">
+    <span class="app">Claude Desktop</span><span class="app">Claude Code</span><span class="app">Codex</span><span class="app">Cursor</span><span class="app">VS Code</span><span class="app">Windsurf</span><span class="app">Gemini CLI</span><span class="app">LM Studio</span><span class="app web">claude.ai · ChatGPT with toolplug share</span>
+  </div>
+</body>
+</html>

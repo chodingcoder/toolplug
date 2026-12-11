@@ -1,0 +1,54 @@
+{
+  "name": "toolplug",
+  "version": "0.1.0",
+  "description": "Write a function, use it from Claude, ChatGPT, Codex and Cursor. One command turns a JavaScript or Python file (or a folder) into an MCP server, connects it to every AI app on your computer, and checks that each one can start it.",
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "mcp-server",
+    "claude",
+    "claude-desktop",
+    "claude-code",
+    "chatgpt",
+    "codex",
+    "cursor",
+    "ai-tools",
+    "ai-agents",
+    "function-calling",
+    "cli"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/chodingcoder/toolplug.git"
+  },
+  "homepage": "https://github.com/chodingcoder/toolplug#readme",
+  "bugs": "https://github.com/chodingcoder/toolplug/issues",
+  "type": "module",
+  "bin": {
+    "toolplug": "bin/toolplug.js"
+  },
+  "exports": {
+    ".": "./src/index.js"
+  },
+  "files": [
+    "bin",
+    "src",
+    "README.md",
+    "README.ko.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test --test-concurrency=1 \"test/*.test.js\"",
+    "typecheck": "tsc -p jsconfig.json",
+    "check": "npm run typecheck && npm test"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.0"
+  }
+}
