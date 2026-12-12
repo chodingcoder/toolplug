@@ -7,21 +7,24 @@ Write a function, use it from Claude, ChatGPT, Codex and Cursor. toolplug turns 
 [![CI](https://github.com/chodingcoder/toolplug/actions/workflows/ci.yml/badge.svg)](https://github.com/chodingcoder/toolplug/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
-![toolplug: a function on the left, connected to five AI apps on the right](docs/hero.png)
+![toolplug in three steps: write a function, run npx toolplug tools.js, and Codex calls the function to answer a question](docs/demo.gif)
 
 ## Quick start
 
-Write the function. The comment tells the AI what it does and what to pass:
+Write the function. The comment tells the AI what it does and what to pass. Here the data is a small object; yours can read a database, a file or an API:
 
-```js
+```
+
+> Not on npm yet: `npx github:chodingcoder/toolplug tools.js` runs the same command straight from this repository.js
 // tools.js
+const stock = { 'blue mug': 12, 'red mug': 0, teapot: 3 };
+
 /**
- * How many days until a date.
- * @param {string} date  A date like 2027-01-01
+ * How many of an item we have in stock.
+ * @param {string} item  The item name, like "blue mug"
  */
-export function daysUntil(date) {
-  const ms = new Date(date + 'T00:00:00') - new Date().setHours(0, 0, 0, 0);
-  return Math.round(ms / 86_400_000);
+export function inStock(item) {
+  return stock[item.toLowerCase()] ?? `There is no item called "${item}".`;
 }
 ```
 
@@ -33,20 +36,22 @@ npx toolplug tools.js
 
 ```text
 toolplug 0.1.0 · tools.js
-  ✓ Read tools.js        1 tool: daysUntil
-  ✓ Started it           answered with 1 tool in 0.5s
+  ✓ Read tools.js        1 tool: inStock
+  ✓ Started it           answered with 1 tool in 0.7s
   ✓ Claude Desktop       connected · quit and reopen Claude Desktop
   ✓ Claude Code          connected · start a new session
   ✓ Codex                connected · start a new session
   ✓ Cursor               connected
   ✓ VS Code              connected
 
-  Ask your AI something that needs "daysUntil", or: "What can the my-tools tools do?"
+  Ask your AI something that needs "inStock", or: "What can the my-tools tools do?"
   For Claude on the web or ChatGPT: toolplug share tools.js
   Undo: toolplug remove my-tools
 ```
 
-Restart the app it names and ask: *"How many days until New Year?"* The AI calls `daysUntil`.
+Restart the app it names and ask: *"Do we have any blue mugs left?"* The AI calls `inStock` and answers with 12. The animation above is that question in a real Codex run.
+
+Plug in things the AI cannot work out alone, such as your data, your files and your APIs. For something it can do in its head, like date arithmetic, it may answer without calling your function.
 
 Python works the same way. Type hints and the docstring describe the tool:
 

@@ -7,21 +7,24 @@
 [![CI](https://github.com/chodingcoder/toolplug/actions/workflows/ci.yml/badge.svg)](https://github.com/chodingcoder/toolplug/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
-![toolplug: 왼쪽의 함수 하나가 오른쪽의 AI 앱 다섯 개에 연결된 모습](docs/hero.png)
+![toolplug 세 단계: 함수를 쓰고, npx toolplug tools.js를 실행하면, Codex가 그 함수를 불러서 질문에 답하는 모습](docs/demo.gif)
 
 ## 빠른 시작
 
-함수를 씁니다. 위의 주석이 AI에게 무슨 일을 하는지, 무엇을 넘기면 되는지 알려 줍니다.
+함수를 씁니다. 위의 주석이 AI에게 무슨 일을 하는지, 무엇을 넘기면 되는지 알려 줍니다. 여기서는 자료가 작은 객체지만, 데이터베이스나 파일, API를 읽어도 됩니다.
 
-```js
+```
+
+> npm에 아직 올라가기 전이라면, 이 저장소에서 바로 쓸 수 있습니다: `npx github:chodingcoder/toolplug tools.js`js
 // tools.js
+const stock = { 'blue mug': 12, 'red mug': 0, teapot: 3 };
+
 /**
- * How many days until a date.
- * @param {string} date  A date like 2027-01-01
+ * How many of an item we have in stock.
+ * @param {string} item  The item name, like "blue mug"
  */
-export function daysUntil(date) {
-  const ms = new Date(date + 'T00:00:00') - new Date().setHours(0, 0, 0, 0);
-  return Math.round(ms / 86_400_000);
+export function inStock(item) {
+  return stock[item.toLowerCase()] ?? `There is no item called "${item}".`;
 }
 ```
 
@@ -33,20 +36,22 @@ npx toolplug tools.js
 
 ```text
 toolplug 0.1.0 · tools.js
-  ✓ Read tools.js        1 tool: daysUntil
-  ✓ Started it           answered with 1 tool in 0.5s
+  ✓ Read tools.js        1 tool: inStock
+  ✓ Started it           answered with 1 tool in 0.7s
   ✓ Claude Desktop       connected · quit and reopen Claude Desktop
   ✓ Claude Code          connected · start a new session
   ✓ Codex                connected · start a new session
   ✓ Cursor               connected
   ✓ VS Code              connected
 
-  Ask your AI something that needs "daysUntil", or: "What can the my-tools tools do?"
+  Ask your AI something that needs "inStock", or: "What can the my-tools tools do?"
   For Claude on the web or ChatGPT: toolplug share tools.js
   Undo: toolplug remove my-tools
 ```
 
-안내된 앱을 다시 켜고 *"새해까지 며칠 남았어?"* 라고 물으면 AI가 `daysUntil`을 부릅니다.
+안내된 앱을 다시 켜고 *"Do we have any blue mugs left?"*(파란 머그컵 남았어?)라고 물으면 AI가 `inStock`을 불러서 12개라고 답합니다. 위의 움직이는 그림이 실제 Codex에서 이 질문을 한 기록입니다.
+
+AI가 혼자서는 알 수 없는 것을 연결하세요. 내 자료, 내 파일, 내 API 같은 것입니다. 날짜 계산처럼 AI가 머릿속으로 할 수 있는 일은 함수를 부르지 않고 답하기도 합니다.
 
 파이썬도 똑같습니다. 타입 힌트와 독스트링이 도구 설명이 됩니다.
 
